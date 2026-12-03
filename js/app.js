@@ -42,6 +42,45 @@
     return "";
   }
 
+  function yearOf(x) {
+    const raw = x.fundacion || x.anio || x.anio_texto || x.anios || x.periodo || x.fundacion_texto || "";
+    const m = String(raw).match(/\b(1[0-9]{3}|20[0-9]{2})\b/);
+    return m ? Number(m[1]) : null;
+  }
+  function eraMatch(x) {
+    const era = $("filter-era") ? $("filter-era").value : "all";
+    if (era === "all") return true;
+    const y = yearOf(x);
+    if (!y) return false;
+    if (era === "pre1900") return y < 1900;
+    if (era === "2020+") return y >= 2020;
+    const parts = era.split("-").map(Number);
+    return y >= parts[0] && y <= parts[1];
+  }
+  function hasPhoto(x) { return Boolean(x.foto); }
+  function hasLinks(x) {
+    if (x.web || x.facebook || x.youtube || x.enlace || x.foto_fuente) return true;
+    if (Array.isArray(x.fuentes) && x.fuentes.length) return true;
+    const e = x.enlaces || x.links || {};
+    return Boolean(e.web || e.facebook || e.instagram || e.youtube || e.tiktok || e.x || (Array.isArray(e.otros) && e.otros.length));
+  }
+  function mediaMatch(x) {
+    const media = $("filter-media") ? $("filter-media").value : "all";
+    if (media === "photo") return hasPhoto(x);
+    if (media === "links") return hasLinks(x);
+    if (media === "nophoto") return !hasPhoto(x);
+    return true;
+  }
+  function sourceLinks(urls) {
+    return (urls || []).filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(String(u).replace(/^https?:\/\//, "").split("/")[0])}</a>`).join(" · ");
+  }
+  function relatedFestivals(place, country) {
+    if (!DATA.mundo || !country) return "";
+    const same = DATA.mundo.filter(f => f.pais === country && (!place || norm(f.ciudad) === norm(place)));
+    const list = (same.length ? same : DATA.mundo.filter(f => f.pais === country)).slice(0, 3);
+    return list.length ? `<p class="fest-cita">${t("related_same_place")}: ${list.map(f => esc(f.nombre)).join(" · ")}</p>` : "";
+  }
+
   let map, worldLayer, adminLayer, mythLayer, narrLayer, premLayer, librLayer, proyLayer;
 
   // ---------- carga de datos ----------
@@ -82,6 +121,8 @@
       return;
     }
     renderStats();
+    initFilters();
+    applyUrlState();
     try {
       initMap();
     } catch (e) {
@@ -91,7 +132,8 @@
         ? "El mapa no pudo cargar (revisá tu conexión). El directorio de festivales sigue disponible en su página."
         : "The map could not load (check your connection). The festival directory is still available on its own page."}</p>`;
     }
-    initFilters();
+    renderCite();
+    renderSearch();
     renderDirectory();
     renderRanking();
     renderMentions();
@@ -171,6 +213,10 @@
     parts.push(`<div>${esc(f.ciudad || "")}${f.ciudad && f.pais ? " · " : ""}${esc(f.pais || "")}</div>`);
     if (f.fundacion) parts.push(`<div>${t("founded")} ${f.fundacion}</div>`);
     if (f.ediciones_num) parts.push(`<div>${f.ediciones_num} ${t("editions")}</div>`);
+    if (f.fundadores) parts.push(`<div>${t("founders")}: ${esc(f.fundadores)}</div>`);
+    if (f.directores) parts.push(`<div>${t("directors")}: ${esc(f.directores)}</div>`);
+    if (f.completitud) parts.push(`<div>${t("completeness")}: ${esc(f.completitud)}</div>`);
+    if (f.web) parts.push(`<div><a href="${esc(f.web.startsWith("http") ? f.web : "https://" + f.web)}" target="_blank" rel="noopener">${t("f_web")}</a></div>`);
     parts.push(`<div>${esc(f.vigencia)}</div>`);
     if (f.web) parts.push(`<div><a href="${esc(f.web)}" target="_blank" rel="noopener">${t("f_web")}</a></div>`);
     if (f.contacto) parts.push(`<div>${esc(f.contacto)}</div>`);
@@ -193,6 +239,8 @@
     parts.push(`<div>${esc(c.municipio)} · ${esc(c.departamento)} · Colombia</div>`);
     if (c.anio) parts.push(`<div>${c.anio}${c.anio_aprox ? " *" : ""}</div>`);
     if (c.web) parts.push(`<div><a href="${esc(c.web.startsWith("http") ? c.web : "https://" + c.web)}" target="_blank" rel="noopener">${t("f_web")}</a></div>`);
+    const srcC = sourceLinks(c.fuentes);
+    if (srcC) parts.push(`<p>${t("sources")}: ${srcC}</p>`);
     if (c.relato) parts.push(`<div class="relato-popup"><strong>${t("relato_label")}: ${esc(c.relato.titulo)}</strong><br>${esc(c.relato.texto)}</div>`);
     if (c.coord_aprox) parts.push(`<div class="aprox">${t("approx")}</div>`);
     const citaC = citaHtml(c.cita);
@@ -207,7 +255,15 @@
     parts.push(`<h4>${esc(n.nombre)}</h4>`);
     parts.push(`<div>${esc(n.localidad || "")}${n.localidad && n.pais ? " · " : ""}${esc(n.pais || "")}</div>`);
     if (n.memoria) parts.push(`<div>${t("in_memoriam")}</div>`);
-    parts.push(`<div class="aprox">${t("approx_general")}</div>`);
+    const e = n.enlaces || {};
+    const links = [["web", "Web"], ["facebook", "Facebook"], ["instagram", "Instagram"], ["youtube", "YouTube"], ["tiktok", "TikTok"], ["x", "X"]]
+      .filter(([k]) => e[k]).map(([k, label]) => `<a href="${esc(e[k])}" target="_blank" rel="noopener">${label}</a>`);
+    (e.otros || []).forEach(o => { if (o && o.url) links.push(`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.etiqueta || o.url.replace(/^https?:\/\//, "").split("/")[0])}</a>`); });
+    if (links.length) parts.push(`<p>${links.join(" · ")}</p>`);
+    if (n.coord_aprox) parts.push(`<div class="aprox">${t("approx_general")}</div>`);
+    if (n.coord_fuente) parts.push(`<div class="aprox">${t("coord_source")}: ${esc(n.coord_fuente)}</div>`);
+    const rel = relatedFestivals(n.localidad, n.pais);
+    if (rel) parts.push(rel);
     parts.push(`<div><a href="narradores.html">${t("nav_narradores")}</a> · <a href="intercambio.html">${t("nav_intercambio")}</a></div>`);
     return parts.join("");
   }
@@ -230,6 +286,8 @@
       else if (v && String(v).indexOf("http") === 0) links.push(`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(LABELS[k] || k)}</a>`);
     });
     if (links.length) parts.push(`<div>${links.join(" · ")}</div>`);
+    const relN = relatedFestivals(n.l, n.p);
+    if (relN) parts.push(relN);
     parts.push(`<div><a href="narradores.html">${t("nav_narradores")}</a></div>`);
     return parts.join("");
   }
@@ -247,6 +305,8 @@
     if (p.periodo) parts.push(`<div><strong>${t("proy_periodo")}:</strong> ${esc(p.periodo)}</div>`);
     if (p.recursos) parts.push(`<div><strong>${t("proy_recursos")}:</strong> ${esc(p.recursos)}</div>`);
     if (p.resultados) parts.push(`<div><strong>${t("proy_resultados")}:</strong> ${esc(p.resultados)}</div>`);
+    const srcP = sourceLinks(p.fuentes);
+    if (srcP) parts.push(`<p>${t("sources")}: ${srcP}</p>`);
     parts.push(`<div><a href="proyectos.html#proy-${esc(p.id)}">${t("proy_ficha")}</a></div>`);
     return parts.join("");
   }
@@ -254,9 +314,13 @@
   function premioPopup(p) {
     const parts = [];
     parts.push(`<h4>${esc(p.nombre)}</h4>`);
+    parts.push(fotoHtml(p));
     if (p.organizador) parts.push(`<div>${esc(p.organizador)}</div>`);
     parts.push(`<div>${esc(p.pais_ambito || "")}${p.anios ? " · " + esc(p.anios) : ""}</div>`);
-    parts.push(`<div class="aprox">${t("approx_general")}</div>`);
+    if (p.reconoce) parts.push(`<p>${esc(p.reconoce)}</p>`);
+    if (p.coord_aprox) parts.push(`<div class="aprox">${t("approx_general")}</div>`);
+    const citaP = citaHtml(p.fuentes);
+    if (citaP) parts.push(citaP);
     parts.push(`<div><a href="premios.html">${t("nav_premios")}</a></div>`);
     return parts.join("");
   }
@@ -265,8 +329,11 @@
     const parts = [];
     parts.push(`<h4>${esc(l.titulo)}</h4>`);
     parts.push(`<div>${esc(l.autor || "")}${l.anio ? " · " + l.anio : ""}</div>`);
+    if (l.editorial) parts.push(`<div>${esc(l.editorial)}</div>`);
     if (l.pais) parts.push(`<div>${esc(l.pais)}</div>`);
-    parts.push(`<div class="aprox">${t("approx_general")}</div>`);
+    if (l.verificado === false) parts.push(`<div><span class="tag-unverified">${t("unverified_tag")}</span></div>`);
+    if (l.enlace) parts.push(`<div><a href="${esc(l.enlace)}" target="_blank" rel="noopener">${t("books_search")} →</a></div>`);
+    if (l.coord_aprox) parts.push(`<div class="aprox">${t("approx_general")}</div>`);
     parts.push(`<div><a href="biblioteca.html">${t("nav_libros")}</a></div>`);
     return parts.join("");
   }
@@ -289,6 +356,7 @@
     librLayer = L.layerGroup();
     proyLayer = L.layerGroup();
 
+    map.on("zoomend", refreshMarkers);
     refreshMarkers();
     // Vista inicial: encuadrar los marcadores (el zoom 2 dejaba 2/3 del mapa en gris)
     try {
@@ -313,10 +381,10 @@
     if (showWorld) {
       world = DATA.mundo.filter(f => f.lat != null)
         .filter(f => (country === "all" || f.pais === country))
-        .filter(f => (status === "all" || f.vigencia === status));
+        .filter(f => (status === "all" || f.vigencia === status)).filter(eraMatch).filter(mediaMatch);
       // Las fichas de Colombia no tienen vigencia: solo se muestran sin filtro de vigencia.
       if (status === "all" && (country === "all" || country === "Colombia")) {
-        col = DATA.colombia.filter(c => c.lat != null && !COL_DUP.has(c.id));
+        col = DATA.colombia.filter(c => c.lat != null && !COL_DUP.has(c.id)).filter(eraMatch).filter(mediaMatch);
       }
     }
     return { world, col };
@@ -330,11 +398,45 @@
     const showP = $("toggle-premios") && $("toggle-premios").checked;
     const showL = $("toggle-libros") && $("toggle-libros").checked;
     const showPr = $("toggle-proyectos") && $("toggle-proyectos").checked;
-    const narr = showN ? (DATA.narrMapa || []).filter(n => (country === "all" || n.p === country)) : [];
-    const prem = showP ? (DATA.premios || []).filter(p => p.lat != null && (country === "all" || p.pais_ambito === country)) : [];
-    const libr = showL ? (DATA.libros || []).filter(l => l.lat != null && (country === "all" || l.pais === country)) : [];
-    const proy = showPr ? (DATA.proyectos || []).filter(p => p.lat != null && (country === "all" || p.pais === country)) : [];
+    const narr = showN ? (DATA.narrMapa || []).filter(n => (country === "all" || n.p === country)).filter(eraMatch).filter(mediaMatch) : [];
+    const prem = showP ? (DATA.premios || []).filter(p => p.lat != null && (country === "all" || p.pais_ambito === country)).filter(eraMatch).filter(mediaMatch) : [];
+    const libr = showL ? (DATA.libros || []).filter(l => l.lat != null && (country === "all" || l.pais === country)).filter(eraMatch).filter(mediaMatch) : [];
+    const proy = showPr ? (DATA.proyectos || []).filter(p => p.lat != null && (country === "all" || p.pais === country)).filter(eraMatch).filter(mediaMatch) : [];
     return { narr, prem, libr, proy };
+  }
+
+  function clusterIcon(count, color) {
+    const size = count > 99 ? 42 : count > 20 ? 36 : 30;
+    return L.divIcon({ className: "map-cluster", html: `<span style="display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px;border-radius:50%;background:${color};border:2px solid #fff;box-shadow:0 0 0 2px ${color};color:#fff;font-weight:700;font-size:13px;">${count}</span>`, iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
+  }
+  function addClustered(layer, items, color) {
+    const useClusters = $("toggle-clusters") && $("toggle-clusters").checked && map.getZoom() < 7;
+    if (!useClusters) {
+      items.forEach(it => L.marker([it.lat, it.lng], { icon: it.icon, title: it.title || "" }).bindPopup(it.popup, it.popupOptions || {}).addTo(layer));
+      return;
+    }
+    const zoom = map.getZoom();
+    const cell = zoom <= 3 ? 8 : zoom === 4 ? 5 : zoom === 5 ? 3 : 1.5;
+    const groups = new Map();
+    items.forEach(it => {
+      const key = Math.floor(it.lat / cell) + ":" + Math.floor(it.lng / cell);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(it);
+    });
+    groups.forEach(group => {
+      if (group.length === 1) {
+        const it = group[0];
+        L.marker([it.lat, it.lng], { icon: it.icon, title: it.title || "" }).bindPopup(it.popup, it.popupOptions || {}).addTo(layer);
+        return;
+      }
+      const lat = group.reduce((sum, x) => sum + x.lat, 0) / group.length;
+      const lng = group.reduce((sum, x) => sum + x.lng, 0) / group.length;
+      const marker = L.marker([lat, lng], { icon: clusterIcon(group.length, color), title: group.length + " marcadores" }).addTo(layer);
+      marker.on("click", () => {
+        const b = L.latLngBounds(group.map(x => [x.lat, x.lng]));
+        if (b.isValid()) map.fitBounds(b.pad(0.25), { maxZoom: 8 });
+      });
+    });
   }
 
   function refreshMarkers() {
@@ -347,32 +449,18 @@
     librLayer.clearLayers();
     proyLayer.clearLayers();
     const { world, col } = markersFiltered();
+    const worldItems = [];
     world.forEach(f => {
-      if (f.administrador) {
-        L.marker([f.lat, f.lng], { icon: adminIcon() })
-          .bindPopup(festivalPopup(f)).addTo(adminLayer);
-      } else {
-        L.marker([f.lat, f.lng], { icon: dotIcon(STATUS_COLOR[f.vigencia] || "#FDBD10", f.coord_aprox) })
-          .bindPopup(festivalPopup(f)).addTo(worldLayer);
-      }
+      if (f.administrador) L.marker([f.lat, f.lng], { icon: adminIcon(), title: f.nombre }).bindPopup(festivalPopup(f)).addTo(adminLayer);
+      else worldItems.push({ lat: f.lat, lng: f.lng, icon: dotIcon(STATUS_COLOR[f.vigencia] || "#FDBD10", f.coord_aprox), popup: festivalPopup(f), title: f.nombre });
     });
-    col.forEach(c => {
-      L.marker([c.lat, c.lng], { icon: dotIcon("#F89C1C", c.coord_aprox) })
-        .bindPopup(colombiaPopup(c)).addTo(worldLayer);
-    });
+    col.forEach(c => worldItems.push({ lat: c.lat, lng: c.lng, icon: dotIcon("#F89C1C", c.coord_aprox), popup: colombiaPopup(c), title: c.nombre }));
+    addClustered(worldLayer, worldItems, "#5da130");
     const { narr, prem, libr, proy } = layersFiltered();
-    narr.forEach(n => {
-      L.marker([n.lat, n.lng], { icon: dotIcon("#2E86AB", !!n.a) }).bindPopup(narrMapaPopup(n)).addTo(narrLayer);
-    });
-    prem.forEach(p => {
-      L.marker([p.lat, p.lng], { icon: dotIcon("#D4A017", p.coord_aprox) }).bindPopup(premioPopup(p)).addTo(premLayer);
-    });
-    proy.forEach(p => {
-      L.marker([p.lat, p.lng], { icon: dotIcon("#7D3C98", p.coord_aprox) }).bindPopup(proyectoPopup(p), { maxHeight: 320 }).addTo(proyLayer);
-    });
-    libr.forEach(l => {
-      L.marker([l.lat, l.lng], { icon: dotIcon("#7B5EA7", l.coord_aprox) }).bindPopup(libroPopup(l)).addTo(librLayer);
-    });
+    addClustered(narrLayer, narr.map(n => ({ lat: n.lat, lng: n.lng, icon: dotIcon("#2E86AB", !!n.a), popup: narrMapaPopup(n), title: n.n })), "#2E86AB");
+    addClustered(premLayer, prem.map(p => ({ lat: p.lat, lng: p.lng, icon: dotIcon("#D4A017", p.coord_aprox), popup: premioPopup(p), title: p.nombre })), "#D4A017");
+    addClustered(proyLayer, proy.map(p => ({ lat: p.lat, lng: p.lng, icon: dotIcon("#7D3C98", p.coord_aprox), popup: proyectoPopup(p), popupOptions: { maxHeight: 320 }, title: p.nombre })), "#7D3C98");
+    addClustered(librLayer, libr.map(l => ({ lat: l.lat, lng: l.lng, icon: dotIcon("#7B5EA7", l.coord_aprox), popup: libroPopup(l), title: l.titulo })), "#7B5EA7");
     if ($("toggle-narradores") && $("toggle-narradores").checked) narrLayer.addTo(map); else map.removeLayer(narrLayer);
     if ($("toggle-premios") && $("toggle-premios").checked) premLayer.addTo(map); else map.removeLayer(premLayer);
     if ($("toggle-libros") && $("toggle-libros").checked) librLayer.addTo(map); else map.removeLayer(librLayer);
@@ -383,7 +471,13 @@
     if (unfiltered) {
       sinUbi = DATA.mundo.filter(f => f.lat == null).length + DATA.colombia.filter(c => c.lat == null && !COL_DUP.has(c.id)).length;
     }
-    $("map-count").textContent = t("map_showing")(n, sinUbi);
+    let countText = t("map_showing")(n, sinUbi);
+    if ($("toggle-narradores") && $("toggle-narradores").checked) {
+      const narrSin = (DATA.narradores || []).filter(x => x.lat == null).length;
+      countText += LANG === "es" ? ` · ${narrSin} narradores sin ubicación verificada` : ` · ${narrSin} storytellers without a verified location`;
+    }
+    $("map-count").textContent = countText;
+    updateUrlState();
     // Capa mítica: separada, apagada por defecto, fuera de los conteos y filtros
     const showMyth = $("toggle-miticos") && $("toggle-miticos").checked;
     if (showMyth && DATA.miticos) {
@@ -397,6 +491,90 @@
       map.removeLayer(mythLayer);
       if ($("miticos-banner")) $("miticos-banner").hidden = true;
     }
+  }
+
+  function renderCite() {
+    const el = $("cite-text");
+    if (!el || !DATA.mundo) return;
+    const overlap = DATA.mundo.filter(f => f.en_colombia).length;
+    const fest = DATA.mundo.length + DATA.colombia.length - overlap;
+    const narrMap = (DATA.narradores || []).filter(n => n.lat != null).length;
+    el.textContent = t("cite_text")(fest, DATA.narradores.length, narrMap, DATA.libros.length, DATA.premios.length, (DATA.proyectos || []).length, DATA.fuentes.length);
+  }
+  function updateUrlState() {
+    if (!$("map")) return;
+    const p = new URLSearchParams();
+    const q = $("map-search") ? $("map-search").value.trim() : "";
+    if (q) p.set("q", q);
+    if ($("filter-country") && $("filter-country").value !== "all") p.set("pais", $("filter-country").value);
+    if ($("filter-status") && $("filter-status").value !== "all") p.set("vigencia", $("filter-status").value);
+    if ($("filter-era") && $("filter-era").value !== "all") p.set("epoca", $("filter-era").value);
+    if ($("filter-media") && $("filter-media").value !== "all") p.set("media", $("filter-media").value);
+    const layers = [];
+    if ($("toggle-world") && !$("toggle-world").checked) layers.push("sin-festivales");
+    if ($("toggle-narradores") && $("toggle-narradores").checked) layers.push("narradores");
+    if ($("toggle-premios") && $("toggle-premios").checked) layers.push("premios");
+    if ($("toggle-libros") && $("toggle-libros").checked) layers.push("libros");
+    if ($("toggle-proyectos") && $("toggle-proyectos").checked) layers.push("proyectos");
+    if ($("toggle-miticos") && $("toggle-miticos").checked) layers.push("miticos");
+    if ($("toggle-clusters") && !$("toggle-clusters").checked) layers.push("sin-agrupar");
+    if (layers.length) p.set("capas", layers.join(","));
+    const qs = p.toString();
+    history.replaceState(null, "", location.pathname + (qs ? "?" + qs : "") + "#mapa");
+  }
+  function applyUrlState() {
+    const p = new URLSearchParams(location.search);
+    if ($("map-search") && p.get("q")) $("map-search").value = p.get("q");
+    if ($("filter-country") && p.get("pais")) $("filter-country").value = p.get("pais");
+    if ($("filter-status") && p.get("vigencia")) $("filter-status").value = p.get("vigencia");
+    if ($("filter-era") && p.get("epoca")) $("filter-era").value = p.get("epoca");
+    if ($("filter-media") && p.get("media")) $("filter-media").value = p.get("media");
+    const layers = (p.get("capas") || "").split(",").filter(Boolean);
+    if ($("toggle-world")) $("toggle-world").checked = !layers.includes("sin-festivales");
+    if ($("toggle-narradores")) $("toggle-narradores").checked = layers.includes("narradores");
+    if ($("toggle-premios")) $("toggle-premios").checked = layers.includes("premios");
+    if ($("toggle-libros")) $("toggle-libros").checked = layers.includes("libros");
+    if ($("toggle-proyectos")) $("toggle-proyectos").checked = layers.includes("proyectos");
+    if ($("toggle-miticos")) $("toggle-miticos").checked = layers.includes("miticos");
+    if ($("toggle-clusters")) $("toggle-clusters").checked = !layers.includes("sin-agrupar");
+  }
+  function searchIndex() {
+    const items = [];
+    (DATA.mundo || []).forEach(f => items.push({ type: "festival", label: t("type_festival"), title: f.nombre, meta: [f.ciudad, f.pais, f.vigencia].filter(Boolean).join(" · "), lat: f.lat, lng: f.lng, popup: festivalPopup(f), href: "directorio.html#dir-" + f.id, hay: norm([f.nombre, f.ciudad, f.pais, f.fundadores, f.directores].join(" ")) }));
+    (DATA.colombia || []).filter(c => !COL_DUP.has(c.id)).forEach(c => items.push({ type: "festival", label: t("type_festival"), title: c.nombre, meta: [c.municipio, c.departamento, "Colombia"].join(" · "), lat: c.lat, lng: c.lng, popup: colombiaPopup(c), href: "directorio.html#dir-" + c.id, hay: norm([c.nombre, c.municipio, c.departamento, "Colombia"].join(" ")) }));
+    (DATA.narradores || []).forEach(n => items.push({ type: "narrador", label: t("type_narrator"), title: n.nombre, meta: [n.localidad, n.pais].filter(Boolean).join(" · ") || t("narr_sin_pais"), lat: n.lat, lng: n.lng, popup: narratorPopup(n), href: "narradores.html", hay: norm([n.nombre, n.localidad, n.pais].join(" ")) }));
+    (DATA.libros || []).forEach(l => items.push({ type: "libro", label: t("type_book"), title: l.titulo, meta: [l.autor, l.anio, l.pais].filter(Boolean).join(" · "), lat: l.lat, lng: l.lng, popup: libroPopup(l), href: "biblioteca.html", hay: norm([l.titulo, l.autor, l.editorial, l.pais].join(" ")) }));
+    (DATA.premios || []).forEach(p => items.push({ type: "premio", label: t("type_prize"), title: p.nombre, meta: [p.organizador, p.pais_ambito, p.anios].filter(Boolean).join(" · "), lat: p.lat, lng: p.lng, popup: premioPopup(p), href: "premios.html", hay: norm([p.nombre, p.organizador, p.pais_ambito, p.reconoce].join(" ")) }));
+    (DATA.proyectos || []).forEach(p => items.push({ type: "proyecto", label: t("type_project"), title: p.nombre, meta: [p.lugar, p.pais, p.periodo].filter(Boolean).join(" · "), lat: p.lat, lng: p.lng, popup: proyectoPopup(p), href: "proyectos.html#proy-" + p.id, hay: norm([p.nombre, p.lugar, p.pais, p.quien, p.que_hizo].join(" ")) }));
+    return items;
+  }
+  function openSearchItem(item) {
+    if (item.lat == null || item.lng == null || !map) { location.href = item.href; return; }
+    if ($("filter-country")) $("filter-country").value = "all";
+    if ($("filter-status")) $("filter-status").value = "all";
+    if ($("filter-era")) $("filter-era").value = "all";
+    if ($("filter-media")) $("filter-media").value = "all";
+    if (item.type === "festival" && $("toggle-world")) $("toggle-world").checked = true;
+    if (item.type === "narrador" && $("toggle-narradores")) $("toggle-narradores").checked = true;
+    if (item.type === "premio" && $("toggle-premios")) $("toggle-premios").checked = true;
+    if (item.type === "libro" && $("toggle-libros")) $("toggle-libros").checked = true;
+    if (item.type === "proyecto" && $("toggle-proyectos")) $("toggle-proyectos").checked = true;
+    refreshMarkers();
+    map.setView([item.lat, item.lng], Math.max(map.getZoom(), 6), { animate: true });
+    L.popup({ maxWidth: 340, maxHeight: 320 }).setLatLng([item.lat, item.lng]).setContent(item.popup).openOn(map);
+    $("map").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function renderSearch() {
+    const box = $("map-results");
+    const input = $("map-search");
+    if (!box || !input || !DATA.mundo) return;
+    const q = norm(input.value.trim());
+    updateUrlState();
+    if (!q) { box.innerHTML = ""; return; }
+    const results = searchIndex().filter(it => it.hay.includes(q)).slice(0, 12);
+    if (!results.length) { box.innerHTML = `<p class="muted">${t("search_none")}</p>`; return; }
+    box.innerHTML = `<h3>${t("search_results")}</h3>` + results.map((it, i) => `<button type="button" class="map-result" data-result="${i}"><strong>${esc(it.title)}</strong><span>${esc(it.label)} · ${esc(it.meta)}</span></button>`).join("");
+    box.querySelectorAll("[data-result]").forEach(btn => btn.addEventListener("click", () => openSearchItem(results[Number(btn.dataset.result)])));
   }
 
   // ---------- filtros del mapa ----------
@@ -414,10 +592,12 @@
         oc.value = "Colombia"; oc.textContent = "Colombia"; sel.appendChild(oc);
       }
     });
-    ["filter-country", "filter-status", "toggle-world", "toggle-miticos", "toggle-narradores", "toggle-premios", "toggle-libros", "toggle-proyectos"].forEach(id => {
+    ["filter-country", "filter-status", "filter-era", "filter-media", "toggle-world", "toggle-miticos", "toggle-narradores", "toggle-premios", "toggle-libros", "toggle-proyectos", "toggle-clusters"].forEach(id => {
       const elM = $(id);
       if (elM) elM.addEventListener("change", refreshMarkers);
     });
+    const search = $("map-search");
+    if (search) search.addEventListener("input", renderSearch);
     ["dir-search", "dir-country", "dir-status"].forEach(id => {
       const elD = $(id);
       if (elD) {
@@ -746,6 +926,8 @@
     renderColaboradores();
     renderBlog();
     renderForo();
+    renderCite();
+    renderSearch();
     refreshMarkers();
     // el popup del administrador se reconstruye al reabrirse; nada más que hacer
   }
