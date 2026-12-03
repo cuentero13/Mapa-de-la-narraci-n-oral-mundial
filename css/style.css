@@ -19,7 +19,7 @@
   --radius-pill: 999px;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: 'Roboto', Arial, sans-serif;
@@ -27,6 +27,7 @@ body {
   background: var(--bg);
   line-height: 1.6;
   font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
 }
 h1, h2, h3, .brand-name {
   font-family: 'Grandstander', 'Roboto Slab', sans-serif;
@@ -457,6 +458,7 @@ img, video { max-width: 100%; }
 .map-filters input[type="search"] { font-family: 'Roboto', sans-serif; font-size: .95rem; color: var(--ink); border: 2px solid var(--border); border-radius: var(--radius-pill); padding: .45rem .8rem; background: var(--bg-soft); min-height: 44px; }
 .map-search-label { flex: 1 1 280px; }
 .map-results { display: grid; gap: .45rem; margin: .25rem 0 .9rem; }
+.map-results:empty { display: none; margin: 0; }
 .map-results h3 { margin: .25rem 0; font-size: 1rem; }
 .map-result { display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; width: 100%; min-height: 44px; padding: .55rem .8rem; text-align: left; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-soft); color: var(--text); cursor: pointer; }
 .map-result span { color: #C9D2E4; font-size: .88rem; }
@@ -467,4 +469,17 @@ img, video { max-width: 100%; }
 .map-cluster { background: transparent; border: 0; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
 button, select, input, a { touch-action: manipulation; }
-@media (max-width: 720px) { .map-filters input[type="search"] { width: 100%; } .check { min-height: 44px; } }
+@media (max-width: 720px) {
+  .section { padding: 1.35rem .85rem; }
+  .map-filters { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .6rem; align-items: end; margin-bottom: .6rem; }
+  .map-filters label { min-width: 0; width: 100%; }
+  .map-search-label { grid-column: 1 / -1; flex: none; width: 100%; }
+  .map-filters input[type="search"], .map-filters select { width: 100%; min-height: 48px; font-size: 16px; padding: .55rem .75rem; }
+  .map-filters input[type="search"] { -webkit-appearance: none; appearance: none; }
+  .check { min-height: 44px; padding-bottom: 0; align-self: center; }
+  #map { height: min(62vh, 520px); min-height: 360px; }
+  .legend { gap: .55rem .8rem; font-size: .86rem; }
+}
+@media (max-width: 380px) {
+  .map-filters { grid-template-columns: 1fr; }
+}
