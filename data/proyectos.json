@@ -74,7 +74,7 @@
   "periodo": "2011–2017 (iniciado en 2011; 10 Storybooks publicados en 6 años según la evaluación; edición n.º 8 en junio de 2017)",
   "que_hizo": "Proyecto de storytelling y publicación con enfoque de fortalezas: personas aborígenes de cada región de Australia Occidental narran en sus propias palabras historias autobiográficas de logros personales y comunitarios (salud, educación, arte, deporte), guiados por Elders regionales y un Comité Directivo Aborigen, para contrarrestar la representación mediática negativa. Cada edición se centra en una región.",
   "quien": "Public Health Advocacy Institute of Western Australia (PHAIWA), Curtin University",
-  "recursos": "Apoyo financiero documentado en las propias ediciones: Healthway y Department for Communities (Gobierno de Australia Occidental). Montos: no constan en las fuentes consultadas, null.",
+  "recursos": "Apoyo financiero documentado en las propias ediciones: Healthway y Department for Communities (Gobierno de Australia Occidental). Montos: no constan en las fuentes consultadas.",
   "resultados": "Según Stoneham, Davies & Christophers (2021, Springer): 10 Storybooks publicados en un período de 6 años, con evaluación de la experiencia de los narradores. La edición Perth and Peel fue la n.º 2 y la edición Goldfields la n.º 8 (junio de 2017, ISBN 978-0-9924807-7-6)."
  },
  {
@@ -194,7 +194,7 @@
   "periodo": "2009–presente (lanzado como programa de tres años en 2009; en 2016 cumplió su 7.º año)",
   "que_hizo": "Residencia anual de cuatro meses de un narrador/a indígena (escritores, narradores orales, cineastas, talladores, artistas de teatro) en la biblioteca pública. Ofrece programas públicos y visitas comunitarias en sucursales de toda la ciudad para promover el entendimiento intercultural y el intercambio de historias entre pueblos indígenas y no indígenas.",
   "quien": "Vancouver Public Library (VPL)",
-  "recursos": "Financiación inicial: Vancouver Foundation (programa de tres años iniciado en 2009, según la ponencia de Olsen & Kripps). Monto: no consta en las fuentes consultadas, null.",
+  "recursos": "Financiación inicial: Vancouver Foundation (programa de tres años iniciado en 2009, según la ponencia de Olsen & Kripps). Monto: no consta en las fuentes consultadas.",
   "resultados": "Según el Provincial Library Grants Report 2016 de VPL: la residente de 2016, Renae Morisseau, ofreció 32 eventos públicos y visitas comunitarias que alcanzaron a más de 700 personas en sucursales y espacios comunitarios de Vancouver."
  },
  {
@@ -214,7 +214,7 @@
   "periodo": "2010–2014",
   "que_hizo": "Proyecto de narración digital intergeneracional sobre el legado de las escuelas residenciales indígenas en Canadá. En talleres intensivos, sobrevivientes y sus hijos e hijas recordaron historias familiares y crearon relatos digitales breves (2–5 minutos), publicados en línea y en proyecciones, junto con una caja de herramientas (toolkit) para practicantes.",
   "quien": "Oral History Centre y Department of Indigenous Studies, University of Winnipeg, con la comunidad aborigen",
-  "recursos": "Financiador: Aboriginal Healing Foundation (organización gestionada por indígenas, financiada por el Gobierno de Canadá en el marco del Aboriginal Action Plan). Monto: no consta en las fuentes consultadas, null.",
+  "recursos": "Financiador: Aboriginal Healing Foundation (organización gestionada por indígenas, financiada por el Gobierno de Canadá en el marco del Aboriginal Action Plan). Monto: no consta en las fuentes consultadas.",
   "resultados": "Según Fairey (2017, KCL) y el Oral History Centre: cuatro procesos de storytelling digital entre 2010 y 2014 con 32 participantes (sobrevivientes e hijos de sobrevivientes); 24 historias digitales hechas públicas en línea y en proyecciones; cinco guías que componen el toolkit de storytelling digital. En la fase Ininiwag Dibaajimowag (2010–2013), seis mujeres y siete hombres produjeron sus historias digitales."
  },
  {
@@ -329,7 +329,7 @@
   "coord_aprox": true,
   "periodo": "2024–actualidad",
   "recursos": "Biblioteca Nacional de Colombia / Ministerio de las Culturas",
-  "resultados": "Primeros repertorios de la Oraloteca (2024) recopilados en 4 departamentos y 11 municipios; en 2025–2026 se sumaron municipios de Chocó y procesos del Nodo Suroriental de la RNBP en Meta, Amazonas, Caquetá, Arauca, Putumayo, Casanare, Guaviare y Guainía (BNC Digital). La fuente no publica una cifra total de archivos sonoros: queda null.",
+  "resultados": "Primeros repertorios de la Oraloteca (2024) recopilados en 4 departamentos y 11 municipios; en 2025–2026 se sumaron municipios de Chocó y procesos del Nodo Suroriental de la RNBP en Meta, Amazonas, Caquetá, Arauca, Putumayo, Casanare, Guaviare y Guainía (BNC Digital). La fuente no publica una cifra total de archivos sonoros.",
   "estado": "en ejecución",
   "fuentes": [
    "https://www.bibliotecanacionaldigital.gov.co/col-digitales/col-audiovisuales-sonoras/oraloteca-nacional-de-colombia"
@@ -533,7 +533,7 @@
   "coord_aprox": true,
   "periodo": "2023–actualidad (lanzadas en abril de 2023 según Diario El Salvador)",
   "recursos": "Gobierno de El Salvador (Despacho de la Primera Dama / Instituto Crecer Juntos)",
-  "resultados": "Primera etapa: 15 bebetecas lanzadas (13 fijas y 2 móviles). La bebeteca del Sistema de Coros y Orquestas atiende a más de 1.400 niños, incluida población con discapacidad (Diario El Salvador). No se localizó una cifra nacional total de usuarios: queda null.",
+  "resultados": "Primera etapa: 15 bebetecas lanzadas (13 fijas y 2 móviles). La bebeteca del Sistema de Coros y Orquestas atiende a más de 1.400 niños, incluida población con discapacidad (Diario El Salvador). No se localizó una cifra nacional total de usuarios.",
   "estado": "en ejecución",
   "fuentes": [
    "https://diarioelsalvador.com/primera-dama-gabriela-de-bukele-lanza-bebetecas-para-atencion-de-la-primera-infancia/351620/",
@@ -757,7 +757,7 @@
   "periodo": "1993–presente (Maison du Conte); Hélice: equipos acompañados 2024–2025–2026 y 2026–2027; Traffic: gira de laureados de la convocatoria n.º 3 en 2025, 2026 y 2027",
   "que_hizo": "Dispositivos de acompañamiento a la creación en conte y récit: Hélice es un parcours de acompañamiento cruzado para equipos artísticos emergentes francilianos, con un segundo año de estructuración de compañías; Traffic es una red de 10 estructuras que apoya la creación contemporánea en torno al relato mediante una convocatoria bienal, con gira de los equipos laureados por los espacios socios.",
   "quien": "La Maison du Conte (Chevilly-Larue, fundada en 1993) con Théâtre des Sources (Fontenay-aux-Roses) y Rumeurs Urbaines / Cie Le Temps de Vivre, y la red Traffic (10 estructuras)",
-  "recursos": "La Maison du Conte está financiada por la Ville de Chevilly-Larue, el Département du Val-de-Marne, la Région Île-de-France y la DRAC Île-de-France (Ministère de la Culture); Hélice cuenta con apoyo de la Région Île-de-France y la DRAC Île-de-France; Traffic está apoyado por el Ministère de la Culture / Direction Générale de la Création Artistique. Montos: no constan en las fuentes consultadas, null.",
+  "recursos": "La Maison du Conte está financiada por la Ville de Chevilly-Larue, el Département du Val-de-Marne, la Région Île-de-France y la DRAC Île-de-France (Ministère de la Culture); Hélice cuenta con apoyo de la Région Île-de-France y la DRAC Île-de-France; Traffic está apoyado por el Ministère de la Culture / Direction Générale de la Création Artistique. Montos: no constan en las fuentes consultadas.",
   "resultados": "Según La Maison du Conte: Hélice acompaña a 4 equipos emergentes por cohorte (cohortes 2024–2026 y 2026–2027 documentadas); la convocatoria n.º 3 de Traffic seleccionó 3 equipos laureados (AntigoneS — Cie Hej Hej Tak; Chut.e ! — Cie Productions anecdotiques; Mon mec veut devenir rappeur — Collectif Bajour) en gira por los 10 espacios socios en 2025–2027."
  },
  {
@@ -815,7 +815,7 @@
   "periodo": "2008/2010–presente (iniciado como campaña en 2008/2010 según informes de Katha; cifras verificadas hasta 2014–2015)",
   "que_hizo": "Programa de lectura y transformación escolar basado en StoryPedagogy™: usa cuentos e historias ilustradas de Katha para llevar a niños de escuelas municipales (MCD) y comunidades de barrios marginales de Delhi a la lectura de su nivel, formando a docentes y mentores de lectura y voluntarios comunitarios.",
   "quien": "Katha (fundada por Geeta Dharmarajan)",
-  "recursos": "Apoyo documentado: Millennium Alliance Award (FICCI, USAID y Gobierno de la India), ganador en 2013, que catalizó la escala del programa; apoyo anterior de Bernard van Leer Foundation a programas de Katha. Monto del premio/programa: no consta en las fuentes consultadas, null.",
+  "recursos": "Apoyo documentado: Millennium Alliance Award (FICCI, USAID y Gobierno de la India), ganador en 2013, que catalizó la escala del programa; apoyo anterior de Bernard van Leer Foundation a programas de Katha. Monto del premio/programa: no consta en las fuentes consultadas.",
   "resultados": "Según el Executive Director's Report 2013–14 de Katha: ILR alcanzó 178.000 niños y 1.300 docentes en 138 escuelas gubernamentales y 248 comunidades desde 2010. Según el informe de progreso Millennium Alliance 2013–15: en 2014–15 solo, alcanzó 80.000 niños en 88 escuelas MCD y 126 comunidades, y extendió formación a 1.998 docentes de escuelas gubernamentales."
  },
  {
@@ -834,7 +834,7 @@
   "periodo": "2015–presente (lanzado el Día Internacional de la Alfabetización de 2015)",
   "que_hizo": "Plataforma digital abierta de cuentos infantiles: repositorio con herramientas para leer, crear, traducir y reutilizar historias en lenguas maternas, incluidas lenguas minoritarias, tribales y en peligro. Todo el contenido se publica con licencia abierta para que docentes y organizaciones impriman y distribuyan cuentos en su lengua.",
   "quien": "Pratham Books (editorial sin fines de lucro)",
-  "recursos": "Financiador documentado: Google.org (grant para escalar la creación de historias multilingües y el acceso offline, anunciado en 2017). Monto: no consta en el comunicado de Pratham Books consultado, null.",
+  "recursos": "Financiador documentado: Google.org (grant para escalar la creación de historias multilingües y el acceso offline, anunciado en 2017). Monto: no consta en el comunicado de Pratham Books consultado.",
   "resultados": "Según el comunicado de Pratham Books (2017): en 18 meses pasó de 800 historias en 24 lenguas a más de 3.100 historias en 67 lenguas, leídas cerca de 1 millón de veces y descargadas más de 100.000 veces. Según The Hindu BusinessLine (2018): más de 10.000 historias en 124 lenguas. Cifras posteriores mayores circulan en fuentes secundarias y no se incorporan por no verificarse en fuente primaria en esta búsqueda."
  },
  {
@@ -854,7 +854,7 @@
   "periodo": "2006–2012 (creado en 2006; encuentro regional en el Líbano en 2011 y reunión regional en Alejandría en 2012 documentados)",
   "que_hizo": "Programa euro-árabe y panmediterráneo que reivindica la centralidad de las historias (hakaya) en el desarrollo comunitario, la identidad y el diálogo intercultural. Articuló una red de artistas, historiadores, narradores y educadores con residencias, talleres, encuentros regionales, publicación de antologías de historias locales y producciones teatrales basadas en relatos, como Zawaya de El Warsha.",
   "quien": "Arab Education Forum (Jordania) con socios como Tamer Institute (Palestina), ARCPA / Al-JANA (Líbano), Al Balad Theatre (Jordania), El Warsha (Egipto) y MS/ActionAid (Dinamarca)",
-  "recursos": "Financiador: Unión Europea (programa panmediterráneo financiado por la UE, según AL-JANA y la cobertura del encuentro de 2012). Monto: no consta en las fuentes consultadas, null.",
+  "recursos": "Financiador: Unión Europea (programa panmediterráneo financiado por la UE, según AL-JANA y la cobertura del encuentro de 2012). Monto: no consta en las fuentes consultadas.",
   "resultados": null
  },
  {
@@ -873,7 +873,7 @@
   "periodo": "2016–2017 (lanzado a principios de 2016; exposición de cierre el 3-feb-2017 en el Madina Theatre)",
   "que_hizo": "Programa de narración y reportaje comunitario juvenil: adolescentes vulnerables libaneses, sirios, palestinos e iraquíes recibieron formación práctica intensiva en fotografía, escritura y reportaje para contar historias de sus comunidades como 'community reporters', culminando en foto-ensayos, piezas escritas y una exposición pública, con el fin de reforzar la cohesión entre comunidades locales y refugiadas.",
   "quien": "Zakira NGO en alianza con UNICEF Líbano",
-  "recursos": "Alianza/financiación institucional: UNICEF Líbano (implementación de Zakira NGO). Monto: no consta en las fuentes de UNICEF consultadas, null.",
+  "recursos": "Alianza/financiación institucional: UNICEF Líbano (implementación de Zakira NGO). Monto: no consta en las fuentes de UNICEF consultadas.",
   "resultados": "Según UNICEF: más de 70 adolescentes (70 niños y niñas de 14 a 18 años, según el comunicado) participaron; cada grupo de 20 participantes completó una formación intensiva de 3 meses que culminó en un foto-ensayo y una pieza escrita; los trabajos se presentaron en la exposición Soura wa Hikaya (febrero de 2017)."
  },
  {
@@ -1228,7 +1228,7 @@
   "periodo": "2012–presente (introducido en 2012; informe de impacto publicado en 2023)",
   "que_hizo": "Programa de narración digital en primera persona dentro del NHS galés: personal formado (story facilitators) ayuda a pacientes, familiares y personal a grabar su voz con imágenes en videos de menos de 3 minutos. Cada historia genera un plan de acción de mejora del servicio, se archiva en una biblioteca de historias y se usa en reuniones de directorio, formación y rediseño de servicios.",
   "quien": "Swansea Bay University Health Board (NHS Wales), coordinado por Prue Thimbleby (Arts in Health); investigación de impacto con la University of South Wales / George Ewart Evans Centre for Storytelling",
-  "recursos": "Empleador/financiador institucional: Swansea Bay University Health Board (NHS Wales); la investigación de impacto fue financiada por Knowledge Economy Skills Scholarships (KESS, en parte con Fondo Social Europeo del Gobierno de Gales) y SBUHB vía University of South Wales. Montos: no constan en las fuentes consultadas, null.",
+  "recursos": "Empleador/financiador institucional: Swansea Bay University Health Board (NHS Wales); la investigación de impacto fue financiada por Knowledge Economy Skills Scholarships (KESS, en parte con Fondo Social Europeo del Gobierno de Gales) y SBUHB vía University of South Wales. Montos: no constan en las fuentes consultadas.",
   "resultados": "Según SBUHB y el capítulo 'Our Story': entre 200 y 300 historias digitales producidas en el Health Board (SBUHB precisa 'up to 300'); 12 facilitadores de historias de primera línea; la metodología (Swansea Bay Method) fue adoptada por NHS Wales como política para recoger historias digitales en todo Gales; historias vinculadas a mejoras documentadas en salud mental perinatal, reporte de incidentes y cuidados de fin de vida."
  },
  {
@@ -1268,7 +1268,7 @@
   "periodo": "2014–presente (lanzamiento oficial en Pretoria, junio de 2014)",
   "que_hizo": "Iniciativa multilingüe de alfabetización que crea, traduce, adapta y publica cuentos ilustrados con licencia abierta para lectura temprana en lenguas africanas. Su plataforma permite leer, crear, descargar y traducir cuentos, y trabaja con 'champions' locales, escuelas y bibliotecas.",
   "quien": "Saide (South African Institute for Distance Education)",
-  "recursos": "Financiación inicial de Comic Relief (Reino Unido) y de la Unión Europea para el lanzamiento; financiación posterior de diversas fuentes citadas en la fuente (Cameron Schrier Foundation, Zenex Foundation, Oppenheimer Memorial Trust). Montos: no constan en las fuentes consultadas, null.",
+  "recursos": "Financiación inicial de Comic Relief (Reino Unido) y de la Unión Europea para el lanzamiento; financiación posterior de diversas fuentes citadas en la fuente (Cameron Schrier Foundation, Zenex Foundation, Oppenheimer Memorial Trust). Montos: no constan en las fuentes consultadas.",
   "resultados": "Según el caso OER Dynamic Coalition (datos al 8-abr-2022): 3.178 cuentos únicos, 7.383 traducciones en lenguas del África subsahariana y recursos en 224 lenguas; piloto en 14 sitios en Sudáfrica, Kenia, Lesoto y Uganda y extensión a otros países africanos. Según IPS/Global Issues (2022): más de 1,5 millones de niños beneficiados por las descargas."
  },
  {
@@ -1288,7 +1288,7 @@
   "periodo": "2012–presente (establecido en 2011, lanzado al público en 2012)",
   "que_hizo": "Campaña nacional de lectura por placer basada en narración y cuentos en lenguas maternas sudafricanas. Distribuye suplementos bilingües con historias, sostiene una red de clubes de lectura comunitarios, forma a voluntarios (FUNda Leaders) y emite historias por radio en las lenguas oficiales.",
   "quien": "Nal'ibali Trust; fundado por PRAESA y DG Murray Trust",
-  "recursos": "Financiadores/fundadores: PRAESA y DG Murray Trust; premio Library of Congress International Literacy Prize 2026: USD 50.000 (consta en la fuente periodística sobre el premio). Monto global del programa: no consta en una sola fuente, va null en agregado.",
+  "recursos": "Financiadores/fundadores: PRAESA y DG Murray Trust; premio Library of Congress International Literacy Prize 2026: USD 50.000 (consta en la fuente periodística sobre el premio). Monto global del programa: no consta en una sola fuente.",
   "resultados": "Según SABA (con datos de Nal'ibali): más de 4.000 clubes de lectura; más de 33,8 millones de copias del suplemento bilingüe distribuidas desde 2012; casi medio millón de libros distribuidos; 646 historias en el sitio web en las once lenguas; más de 7,4 millones de oyentes semanales en la temporada radial más reciente en SABC. Según su informe anual 2019: casi 160.000 niños miembros de clubes de lectura en 2019 y 5,2 millones de suplementos distribuidos ese año."
  },
  {

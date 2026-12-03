@@ -296,6 +296,8 @@
       [worldLayer, adminLayer].forEach(layer => layer.eachLayer(l => { if (l.getLatLng) b.extend(l.getLatLng()); }));
       if (b.isValid()) map.fitBounds(b.pad(0.12), { animate: false, maxZoom: 4 });
     } catch (e) { /* se queda la vista por defecto */ }
+    window.addEventListener("load", function () { map.invalidateSize(); });
+    setTimeout(function () { map.invalidateSize(); }, 400);
   }
 
   // Colombia integrada en el mapa mundial: sus fichas se muestran con el
